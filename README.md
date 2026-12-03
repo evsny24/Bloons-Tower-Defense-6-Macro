@@ -8,7 +8,7 @@ This is a beginner-friendly, easy-to-use AutoHotkey macro program that automates
 * **Resolution**: 2560x1440
     * Some placements require pixel-perfect accuracy. If your monitor has a lower resolution, you can emulate it using the instructions provided in the report below.
 * **Fast Track Mode**: Must be enabled. This significantly accelerates the process and the script is not programmed to work without it.
-    *  Disable perks since some modifiers throw off the script.
+    *  Disable perks and mods since some modifiers throw off the script.
 <img width="25%" height="25%" alt="image" src="https://github.com/user-attachments/assets/0b9af356-9c7e-4d56-9d5f-45f0e7b6f607" />
 
 
