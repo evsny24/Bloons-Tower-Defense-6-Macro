@@ -8,8 +8,10 @@ This is a beginner-friendly, easy-to-use AutoHotkey macro program that automates
 * **Resolution**: 2560x1440
     * Some placements require pixel-perfect accuracy. If your monitor has a lower resolution, you can emulate it using the instructions provided in the report below.
 * **Fast Track Mode**: Must be enabled. This significantly accelerates the process and the script is not programmed to work without it.
-    *  Also, disable perks since some modifiers throw off the script.
-<img width="25%" height="25%" alt="image" src="https://github.com/user-attachments/assets/75238343-6fa3-4931-a1cd-2de878f811a1" />
+    *  Disable perks since some modifiers throw off the script.
+<img width="25%" height="25%" alt="image" src="https://github.com/user-attachments/assets/0b9af356-9c7e-4d56-9d5f-45f0e7b6f607" />
+
+
 
 
 * **Default Settings**: Ensure your in-game keybind settings are reset to default and auto-start is ON.
@@ -21,6 +23,7 @@ This is a beginner-friendly, easy-to-use AutoHotkey macro program that automates
 * **Visual Effects**: Turn off map visual effects for better script consistency.
 * **Cursor Size**: Use the default cursor size for consistent performance.
 * **Window Scaling**: Use 100% Windows scaling, otherwise GUIs may be too big/small.
+* **Double Cash Mode**: If you have it, use it! It helps the consistency but it is NOT required.
 
 ## Instructions
 1. Download the latest release from the column on the right and extract the ZIP folder.
