@@ -31,22 +31,32 @@ sleep 500
 
 UpdateStatus("equip_benjamin")						; Is benjamin equipped?
 imagesearch, x, y, 0, 0, winW, winH, *50 .\assets\benjaminequipped.png
-if (ErrorLevel = 1)	
-	{
-	imagesearch, x, y, 0, 0, winW, winH, *50 .\assets\heroes.png	; Go select him if not
-	click, %x% %y%
-	sleep 500
+if (ErrorLevel = 1)
+        {
+	imagesearch, x, y, 0, 0, winW, winH, *50 .\assets\benjaminequipped2.png	
+	if (ErrorLevel = 1)
+        	{
+		imagesearch, x, y, 0, 0, winW, winH, *50 .\assets\benjaminequipped3.png
+		if (ErrorLevel = 1)
+			{
+			imagesearch, x, y, 0, 0, winW, winH, *50 .\assets\heroes.png	; Go select him if not
+			click, %x% %y%
+			sleep 500
 
-	imagesearch, x, y, 0, 0, winW, winH, *50 .\assets\benjy.png
-	click, %x% %y%
-	sleep 200
+			imagesearch, x, y, 0, 0, winW, winH, *50 .\assets\benjy.png
+			imagesearch, x, y, 0, 0, winW, winH, *50 .\assets\benjy2.png
+			imagesearch, x, y, 0, 0, winW, winH, *50 .\assets\benjy3.png
+			click, %x% %y%
+			sleep 200
 	
-	imagesearch, x, y, 0, 0, winW, winH, *50 .\assets\select.png
-	click, %x% %y%
-	sleep 200
+			imagesearch, x, y, 0, 0, winW, winH, *50 .\assets\select.png
+			click, %x% %y%
+			sleep 200
 
-	send {escape}							; Exit hero menu
-	sleep 500
+			send {escape}							; Exit hero menu
+			sleep 500
+			}
+		}
 	}
 
 UpdateStatus("select_play")						; Enter map selection screen
