@@ -42,11 +42,7 @@ if (ErrorLevel = 1)
 			imagesearch, x, y, 0, 0, winW, winH, *60 .\assets\heroes.png	; Go select him if not
 			click, %x% %y%
 			sleep 500
-
-			imagesearch, x, y, 0, 0, winW, winH, *60 .\assets\benjy.png
-			imagesearch, x, y, 0, 0, winW, winH, *60 .\assets\benjy2.png
-			imagesearch, x, y, 0, 0, winW, winH, *60 .\assets\benjy3.png
-			click, %x% %y%
+			click, 534, 550  	; click on benjamin (image rec not working?)
 			sleep 200
 	
 			imagesearch, x, y, 0, 0, winW, winH, *60 .\assets\select.png
