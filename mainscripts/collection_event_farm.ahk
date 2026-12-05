@@ -17,11 +17,11 @@ sleep 1000
 openboxes()								; Check for boxes to open
 
 UpdateStatus("is_there_popup?")
-imagesearch, x, y, 0, 0, winW, winH, *50 .\assets\dlcpopup.png		; Check for annoying popup ads for DLCs
+imagesearch, x, y, 0, 0, winW, winH, *60 .\assets\dlcpopup.png		; Check for annoying popup ads for DLCs
 if (ErrorLevel = 0)
 	click, %x% %y%
 
-imagesearch, x, y, 0, 0, winW, winH, *50 .\assets\bossrushok.png	; Check for team boss rush over popup
+imagesearch, x, y, 0, 0, winW, winH, *60 .\assets\bossrushok.png	; Check for team boss rush over popup
 if (ErrorLevel = 0)
 	click, %x% %y%
 
@@ -30,26 +30,26 @@ Click, 963, 28
 sleep 500
 
 UpdateStatus("equip_benjamin")						; Is benjamin equipped?
-imagesearch, x, y, 0, 0, winW, winH, *50 .\assets\benjaminequipped.png
+imagesearch, x, y, 0, 0, winW, winH, *60 .\assets\benjaminequipped.png
 if (ErrorLevel = 1)
         {
-	imagesearch, x, y, 0, 0, winW, winH, *50 .\assets\benjaminequipped2.png	
+	imagesearch, x, y, 0, 0, winW, winH, *60 .\assets\benjaminequipped2.png	
 	if (ErrorLevel = 1)
         	{
-		imagesearch, x, y, 0, 0, winW, winH, *50 .\assets\benjaminequipped3.png
+		imagesearch, x, y, 0, 0, winW, winH, *60 .\assets\benjaminequipped3.png
 		if (ErrorLevel = 1)
 			{
-			imagesearch, x, y, 0, 0, winW, winH, *50 .\assets\heroes.png	; Go select him if not
+			imagesearch, x, y, 0, 0, winW, winH, *60 .\assets\heroes.png	; Go select him if not
 			click, %x% %y%
 			sleep 500
 
-			imagesearch, x, y, 0, 0, winW, winH, *50 .\assets\benjy.png
-			imagesearch, x, y, 0, 0, winW, winH, *50 .\assets\benjy2.png
-			imagesearch, x, y, 0, 0, winW, winH, *50 .\assets\benjy3.png
+			imagesearch, x, y, 0, 0, winW, winH, *60 .\assets\benjy.png
+			imagesearch, x, y, 0, 0, winW, winH, *60 .\assets\benjy2.png
+			imagesearch, x, y, 0, 0, winW, winH, *60 .\assets\benjy3.png
 			click, %x% %y%
 			sleep 200
 	
-			imagesearch, x, y, 0, 0, winW, winH, *50 .\assets\select.png
+			imagesearch, x, y, 0, 0, winW, winH, *60 .\assets\select.png
 			click, %x% %y%
 			sleep 200
 
@@ -60,12 +60,12 @@ if (ErrorLevel = 1)
 	}
 
 UpdateStatus("select_play")						; Enter map selection screen
-imagesearch, x, y, 0, 0, winW, winH, *50 .\assets\play.png
+imagesearch, x, y, 0, 0, winW, winH, *60 .\assets\play.png
 click, %x% %y%
 sleep 500
 
 UpdateStatus("select_expert")						; Click expert
-imagesearch, x, y, 0, 0, winW, winH, *50 .\assets\expert.png
+imagesearch, x, y, 0, 0, winW, winH, *60 .\assets\expert.png
 click, %x% %y%
 MouseMove, 0, 0
 sleep 500
@@ -86,7 +86,7 @@ loop 3 {
 		if (ErrorLevel = 0)
 			goto, findmap
 	}
-imagesearch, e, f, 0, 0, 2560, 1440, *50 .\assets\expert.png
+imagesearch, e, f, 0, 0, 2560, 1440, *60 .\assets\expert.png
 click, %e% %f%
 }
 
@@ -107,7 +107,7 @@ if (onlyImpoppable = "true") {								; If onlyImpoppable is selected
     		mapName := allThumbnails[A_Index]
     		thumbPath := ".\assets\" . mapName . "thumb.png"
 		scriptPath := ".\mapscripts\" . mapName . "imp.ahk"
-    		imagesearch, a, b, x-500, y-300, x, y+300, % "*50 " . thumbPath
+    		imagesearch, a, b, x-500, y-300, x, y+300, % "*60 " . thumbPath
     		if (ErrorLevel = 0)
         		{
 			click, %a% %b%
@@ -124,7 +124,7 @@ if (onlyEasy = "true") {								; If onlyEasy is selected
     		mapName := allThumbnails[A_Index]
     		thumbPath := ".\assets\" . mapName . "thumb.png"
 		scriptPath := ".\mapscripts\" . mapName . "easy.ahk"
-    		imagesearch, a, b, x-500, y-300, x, y+300, % "*50 " . thumbPath
+    		imagesearch, a, b, x-500, y-300, x, y+300, % "*60 " . thumbPath
     		if (ErrorLevel = 0)
         		{
 			click, %a% %b%
@@ -141,7 +141,7 @@ if (noCashDrops = "true") {								; if noCashDrops is enabled
     		mapName := cashThumbnails[A_Index]
     		thumbPath := ".\assets\" . mapName . "thumb.png"
 		scriptPath := ".\mapscripts\" . mapName . "easy.ahk"
-    		imagesearch, a, b, x-500, y-300, x, y+300, % "*50 " . thumbPath
+    		imagesearch, a, b, x-500, y-300, x, y+300, % "*60 " . thumbPath
     		if (ErrorLevel = 0)
         		{
 			click, %a% %b%
@@ -155,7 +155,7 @@ if (noCashDrops = "true") {								; if noCashDrops is enabled
     		mapName := noCashThumbnails[A_Index]
     		thumbPath := ".\assets\" . mapName . "thumb.png"
 		scriptPath := ".\mapscripts\" . mapName . "imp.ahk"
-    		imagesearch, a, b, x-500, y-300, x, y+300, % "*50 " . thumbPath
+    		imagesearch, a, b, x-500, y-300, x, y+300, % "*60 " . thumbPath
     		if (ErrorLevel = 0)
         		{
 			click, %a% %b%
@@ -173,7 +173,7 @@ if (onlyImpoppable != "true" && onlyEasy != "true" && noCashDrops != "true") {		
     		thumbPath := ".\assets\" . mapName . "thumb.png"
 		IniRead, mapDifficulty, %configPath%, eventSettings, %mapName%, easy
 		scriptPath := ".\mapscripts\" . mapName . mapDifficulty . ".ahk"
-    		imagesearch, a, b, x-500, y-300, x, y+300, % "*50 " . thumbPath
+    		imagesearch, a, b, x-500, y-300, x, y+300, % "*60 " . thumbPath
     		if (ErrorLevel = 0)
         		{
 			click, %a% %b%
@@ -198,7 +198,7 @@ thumbPath := ".\assets\" . randMap . "thumb.png"
 scriptPath := ".\mapscripts\" . randMap . randMapDifficulty . ".ahk"
 loop 3 {										; Find the map by switching pages until it is found
 	sleep 500
-	imagesearch, a, b, 0, 0, 2560, 1440, % "*50 " . thumbPath
+	imagesearch, a, b, 0, 0, 2560, 1440, % "*60 " . thumbPath
 	if (ErrorLevel = 0)
 		{
 		click, %a% %b%
@@ -208,7 +208,7 @@ loop 3 {										; Find the map by switching pages until it is found
 		}
 	else 
 		{
-		imagesearch, e, f, 0, 0, 2560, 1440, *50 .\assets\expert.png
+		imagesearch, e, f, 0, 0, 2560, 1440, *60 .\assets\expert.png
 		click, %e% %f%
 		}
 }
