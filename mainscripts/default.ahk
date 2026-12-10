@@ -112,8 +112,9 @@ canaffordtower(hotkey)
 	UpdateStatus("saving_for_tower")
 	loop
 	{
-		sleep 500
+		sleep 300
 		MouseMove, 1000, 1000
+		sleep 300
 		send, %hotkey%
 		ImageSearch, x, y, 0, 0, 2560, 1440, *60 .\assets\cancelplacement.png
 		if (ErrorLevel = 0)
@@ -285,6 +286,16 @@ resetfailsafe()
 				sleep 500
 			}
 
+			send {=} 			; PLEASE STOP THE MAP SCRIPT (not this one bc input levels)
+			sleep 50
+			send {=}
+			sleep 50
+			send {=}
+			sleep 50
+			send {=}
+			sleep 50
+			send {=}
+			sleep 50
 			send {=}
 			sleep 50
 			send {=}
