@@ -335,8 +335,6 @@ activatedruidabilityopened()
 levelup()
 {
 	ImageSearch, x, y, 0, 0, 2560, 1440, *60 .\assets\levelup.png
-		if (Errorlevel = 1)
-			ImageSearch, x, y, 0, 0, 2560, 1440, *60 .\assets\lvlupstars.png
 		if (ErrorLevel = 0)
 			{
 				FileRead, currentStatus, .\textfiles\status_current.txt
