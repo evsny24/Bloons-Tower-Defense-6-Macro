@@ -21,7 +21,7 @@ This is a beginner-friendly, easy-to-use AutoHotkey macro program that automates
 
 ### Recommended
 * **Monkey Knowledge**: Full monkey knowledge is recommended for Impoppable mode.
-* **Visual Effects**: Turn off map visual effects for better script consistency.
+* **Visual Effects**: Turn off ambient map effects for better script consistency.
 * **Cursor Size**: Use the default cursor size for consistent performance.
 * **Window Scaling**: Use 100% Windows scaling, otherwise GUIs may be too big/small.
 
