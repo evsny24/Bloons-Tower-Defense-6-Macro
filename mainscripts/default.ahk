@@ -269,6 +269,25 @@ resetfailsafe()
 			{	
 			UpdateStatus("failsafe_restarting")
 			UpdateStatus("!LOCK")
+			send {=}
+			sleep 50
+			send {=}
+			sleep 50
+			send {=}
+			send {=}	; PLEASE STOP THE MAP SCRIPT (not itself because of input levels)
+			sleep 50
+			send {=}
+			sleep 50
+			send {=}
+			send {=}
+			sleep 50
+			send {=}
+			send {=}
+			sleep 50
+			send {=}
+			sleep 50
+			send {=}
+			sleep 50
 			loop
 			{
 				ImageSearch, x, y, 0, 0, 2560, 1440, *60 .\assets\failhome.png
@@ -280,17 +299,8 @@ resetfailsafe()
 				sleep 500
 			}
 
-			send {=}	; PLEASE STOP THE MAP SCRIPT (not itself because of input levels)
-			sleep 50
-			send {=}
-			sleep 50
-			send {=}
-			sleep 50
-			send {=}
-			sleep 50
-			send {=}
-
 			waitforload()
+
 			reload
 			}
 }
