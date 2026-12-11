@@ -1,6 +1,6 @@
-# BTD6-Collection-Event-Macro
+# Bloons-Tower-Defense-6-Macro
 
-This is a beginner-friendly, easy-to-use AutoHotkey macro program that automates the gameplay of Bloons Tower Defense 6. In only one click, the bot can complete all expert maps on impoppable difficulty. It is mainly used for farming the collection events, where the script can target bonus maps for maximum rewards. Outside just the events, it can also be used to farm monkey money, player xp, and tower xp as a byproduct. Customizable settings let you pick what expert maps it plays and on what difficulties, allowing anyone that meets the minimum requirements to utilize it.
+Mostly intended for collection events, this is a beginner-friendly, easy-to-use AutoHotkey macro program that automates the gameplay of Bloons Tower Defense 6. In only **one** click, the bot can complete all expert maps on impoppable or easy difficulty. The script can target collection event bonus maps for maximum rewards. Outside just the events, it can also be used to farm monkey money, player xp, and tower xp as a byproduct. Customizable settings let you pick what expert maps it plays and on what difficulties, allowing anyone that meets the minimum requirements to utilize it.
 
 ## Requirements
 ### Required
