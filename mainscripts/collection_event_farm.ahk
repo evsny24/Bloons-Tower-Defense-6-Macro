@@ -4,7 +4,7 @@ SetWorkingDir %A_ScriptDir%
 SetWorkingDir ..\
 
 configPath := ".\config.ini"
-allThumbnails := ["bloodypuddles", "darkdungeons", "glacialtrail", "workshop", "trickytracks", "darkcastle", "floodedvalley", "infernal", "muddypuddles", "ouch", "quad", "ravine", "sanctuary"]
+allThumbnails := ["trickytracks", "glacialtrail", "darkdungeons", "sanctuary", "ravine", "floodedvalley", "infernal", "bloodypuddles", "workshop", "quad", "darkcastle", "muddypuddles", "ouch"]
 cashThumbnails := ["bloodypuddles", "darkdungeons", "glacialtrail", "workshop"]
 noCashThumbnails := ["darkcastle", "floodedvalley", "trickytracks", "infernal", "muddypuddles", "ouch", "quad", "ravine", "sanctuary"]
 
@@ -43,11 +43,11 @@ if (ErrorLevel = 1)
 			click, %x% %y%
 			sleep 500
 			click, 534, 550  	; click on benjamin (image rec not working?)
-			sleep 200
+			sleep 500
 	
 			imagesearch, x, y, 0, 0, winW, winH, *60 .\assets\select.png
 			click, %x% %y%
-			sleep 200
+			sleep 500
 
 			send {escape}							; Exit hero menu
 			sleep 500
@@ -70,14 +70,20 @@ IniRead, ignoringEvent, %configPath%, EventSettings, ignoreEvent, false
 if (ignoringEvent = "true")						; If not farming event:
 	goto, nonEventSelection							; Skip to non-event map selection
 else
-	WinShow, InstaCounter						; If config changes during runtime, put GUI back
+	{
+	IniRead, ignoringEvent, %configPath%, EventSettings, testingMode, false
+	if (ignoringEvent = "true")
+		goto, nonEventSelection
+	else
+		WinShow, InstaCounter					; If config changes during runtime, put GUI back
+	}
 
-UpdateStatus("find_bonus_indicator")				; Find bonus indicator
+UpdateStatus("find_bonus_indicator")					; Find bonus indicator
 loop 3 {
 	loop 7 {
 		noTotemFound := true
 		eventPath := ".\assets\totem" . A_Index . ".png"
-		sleep 200
+		sleep 500
 		imagesearch, x, y, 0, 0, 2560, 1440, % "*100 " . eventPath
 		if (ErrorLevel = 0)
 			goto, findmap
@@ -180,34 +186,79 @@ if (onlyImpoppable != "true" && onlyEasy != "true" && noCashDrops != "true") {		
 		}
 }
 
-nonEventSelection:									; If collection event turned off or not found
+nonEventSelection:										; If ignoring event or in testing mode
 
-UpdateStatus("random_map")
-WinHide, InstaCounter									; Don't need counter GUI
-randMapDifficulty := "null"
-while (randMapDifficulty = "null") {							; Find a random map that is not null
-	Random, randInt, 1, allThumbnails.MaxIndex()
-	randMap := allThumbnails[randInt]
-	IniRead, randMapDifficulty, %configPath%, nonEventSettings, %randMap%, null
-}
-thumbPath := ".\assets\" . randMap . "thumb.png"
-scriptPath := ".\mapscripts\" . randMap . randMapDifficulty . ".ahk"
-loop 3 {										; Find the map by switching pages until it is found
-	sleep 500
-	imagesearch, a, b, 0, 0, 2560, 1440, % "*60 " . thumbPath
-	if (ErrorLevel = 0)
+IniRead, testingMode, %configPath%, EventSettings, testingMode, false				; If ignoring the event
+if (testingMode != "true")
+	{
+	UpdateStatus("random_map")
+	WinHide, InstaCounter									; Don't need counter GUI
+	randMapDifficulty := "null"
+	while (randMapDifficulty = "null") {							; Find a random map that is not null
+		Random, randInt, 1, allThumbnails.MaxIndex()
+		randMap := allThumbnails[randInt]
+		IniRead, randMapDifficulty, %configPath%, nonEventSettings, %randMap%, null
+	}
+	thumbPath := ".\assets\" . randMap . "thumb.png"
+	scriptPath := ".\mapscripts\" . randMap . randMapDifficulty . ".ahk"
+	loop 3 {										; Find the map by switching pages until it is found
+		sleep 500
+		imagesearch, a, b, 0, 0, 2560, 1440, % "*60 " . thumbPath
+		if (ErrorLevel = 0)
+			{
+			click, %a% %b%
+			%randMapDifficulty%()							; Play on difficulty specified in config
+			Run %scriptPath%
+			goto, foundmap
+			}
+		else 
+			{
+			imagesearch, e, f, 0, 0, 2560, 1440, *60 .\assets\expert.png
+			click, %e% %f%
+			}
+		}
+	}
+if (testingMode = "true")									; If testing all maps
+	{
+	UpdateStatus("next_map")
+	WinHide, InstaCounter
+	FileRead, currentIter, .\textfiles\currentIter.txt
+        if (currentIter > allThumbnails.length() * 2)
 		{
-		click, %a% %b%
-		%randMapDifficulty%()							; Play on difficulty specified in config
-		Run %scriptPath%
+		UpdateStatus("test_complete")
+		imagesearch, x, y, 0, 0, 2560, 1440, *60 .\assets\back.png
+		click, %x% %y%
 		goto, foundmap
 		}
-	else 
+	if (currentIter <= allThumbnails.length())
 		{
-		imagesearch, e, f, 0, 0, 2560, 1440, *60 .\assets\expert.png
-		click, %e% %f%
+		testingMapDifficulty := "imp"
+		testingMap := allThumbnails[currentIter]
 		}
-}
+	else											; Get difficulty - first run through is imp then easy
+		{
+		testingMapDifficulty := "easy"
+		testingMap := allThumbnails[currentIter-13]
+		}	
+	thumbPath := ".\assets\" . testingMap . "thumb.png"
+	scriptPath := ".\mapscripts\" . testingMap . testingMapDifficulty . ".ahk"
+	loop 3 {										; Find the map by switching pages until it is found
+		sleep 500
+		imagesearch, a, b, 0, 0, 2560, 1440, % "*60 " . thumbPath
+		if (ErrorLevel = 0)
+			{
+			click, %a% %b%
+			%testingMapDifficulty%()						; Play on difficulty specified in config
+			Run %scriptPath%
+			goto, foundmap
+			}
+		else 
+			{
+			imagesearch, e, f, 0, 0, 2560, 1440, *60 .\assets\expert.png
+			click, %e% %f%
+			}
+		}
+	}
 
 foundmap:
 

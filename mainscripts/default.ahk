@@ -31,8 +31,7 @@ upgradet1()
 		ImageSearch, x, y, 24, 537, 2207, 756, *60 .\assets\upgradebuttonl1.png
 	if (ErrorLevel = 0)
 		send {,}
-	return
-	sleep 500
+	sleep 200
 }
 upgradet2() 
 {
@@ -42,8 +41,7 @@ upgradet2()
 		ImageSearch, x, y, 24, 741, 2207, 953, *60 .\assets\upgradebuttonl2.png
 	if (ErrorLevel = 0)
 		send {.}
-	return
-	sleep 500
+	sleep 200
 }
 upgradet3()
 {
@@ -53,8 +51,7 @@ upgradet3()
 		ImageSearch, x, y, 24, 931, 2207, 1156, *60 .\assets\upgradebuttonl3.png
 	if (ErrorLevel = 0)
 		send {/}
-	return
-	sleep 500
+	sleep 200
 }
 waitforupgrade1()
 {
@@ -67,10 +64,8 @@ waitforupgrade1()
 			continue
 		else
 			break
-		return
 	}
-	sleep 200
-	return
+	sleep 500
 }
 waitforupgrade2()
 {
@@ -83,10 +78,8 @@ waitforupgrade2()
 			continue
 		else
 			break
-		return
 	}
-	sleep 200
-	return
+	sleep 500
 }
 waitforupgrade3()
 {
@@ -99,10 +92,8 @@ waitforupgrade3()
 			continue
 		else
 			break
-		return
 	}
-	sleep 200
-	return
+	sleep 500
 }
 
 ;==========================Wait-Until=Functions=======================================================================
@@ -120,7 +111,7 @@ canaffordtower(hotkey)
 		if (ErrorLevel = 0)
 			break
 	}
-	sleep 200
+	sleep 500
 	return
 }
 waituntil(picture)
@@ -135,7 +126,7 @@ waituntil(picture)
 			break
 		return
 	}
-	sleep 200
+	sleep 500
 	return
 }
 
@@ -145,24 +136,24 @@ startgame()
 {
 	UpdateStatus("starting_game")
 	send {space}					
-	sleep 200
+	sleep 500
 	send {space}
 }
 deselect()
 {
 	UpdateStatus("deselecting")
 	MouseClick, Left, 50, 0
-	sleep 200
+	sleep 500
 }
 targetsmart()
 {
 	UpdateStatus("changing_targeting")
 	send {Tab}
-	sleep 200
+	sleep 500
 	send {Tab}
-	sleep 200
+	sleep 500
 	send {Tab}
-	sleep 200
+	sleep 500
 }
 imp()
 {
@@ -171,7 +162,7 @@ imp()
 	click, 1719, 571
 	sleep 500
 	click, 1719, 1002
-	sleep 200
+	sleep 500
 	waitforload()
 }
 easy()
@@ -181,7 +172,7 @@ easy()
 	click, 825 571
 	sleep 500
 	click, 842 786
-	sleep 200
+	sleep 500
 	waitforload()
 }
 waitforload()
@@ -217,17 +208,16 @@ buycashdrop()
 	ImageSearch, x, y, 0, 0, 2560, 1440, *60 .\assets\addfor.png
 	click, %x% %y%
 	sleep 500
-	ImageSearch, x, y, 0, 0, 2560, 1440, *60 .\assets\back.png
-	click, %x% %y%
+	send {escape}
 	sleep 500
 	ImageSearch, x, y, 0, 0, 2560, 1440, *60 .\assets\monke.png
 	click, %x% %y%
-	sleep 200
+	sleep 500
 }
 usecashdrop()
 {
 	UpdateStatus("using_cash_drop")
-	sleep 200
+	sleep 500
 	send, {LShift Down}
 	send, {]}
 	send, {LShift Up}
@@ -243,7 +233,7 @@ backtomainmenu()
 UpdateStatus("wait_for_game_end")
 	loop
 		{
-		sleep 2000
+		sleep 5000
 		ImageSearch, x, y, 0, 0, 2560, 1440, *60 .\assets\victory.png
 			if (ErrorLevel = 0)
 				{
@@ -254,6 +244,10 @@ UpdateStatus("wait_for_game_end")
 						{
 						click, %x% %y%
 						waitforload()
+						FileRead, currentIter, .\textfiles\currentIter.txt		; Increment map counter for test mode
+						currentIter += 1									
+						FileDelete, .\textfiles\currentIter.txt
+						FileAppend, %currentIter%, .\textfiles\currentIter.txt
 						Run .\mainscripts\collection_event_farm.ahk
 						return
 						}
@@ -286,11 +280,7 @@ resetfailsafe()
 				sleep 500
 			}
 
-			send {=} 			; PLEASE STOP THE MAP SCRIPT (not this one bc input levels)
-			sleep 50
-			send {=}
-			sleep 50
-			send {=}
+			send {=}	; PLEASE STOP THE MAP SCRIPT (not itself because of input levels)
 			sleep 50
 			send {=}
 			sleep 50
@@ -345,6 +335,8 @@ activatedruidabilityopened()
 levelup()
 {
 	ImageSearch, x, y, 0, 0, 2560, 1440, *60 .\assets\levelup.png
+		if (Errorlevel = 1)
+			ImageSearch, x, y, 0, 0, 2560, 1440, *60 .\assets\lvlupstars.png
 		if (ErrorLevel = 0)
 			{
 				FileRead, currentStatus, .\textfiles\status_current.txt
@@ -352,6 +344,9 @@ levelup()
 				UpdateStatus("!LOCK")
 				MouseGetPos, mousex, mousey
 				click, %x% %y%
+				sleep 500
+				click, %x% %y%
+				sleep 500
 				MouseMove, mousex, mousey
 				sleep 1000
 				UpdateStatus("!UNLOCK")
@@ -366,7 +361,7 @@ breaktrees()
 	UpdateStatus("breaking_trees")
 	sleep 1000
 	click, 273, 181
-	sleep 200
+	sleep 500
 	loop
 	{
 		ImageSearch, x, y, 0, 0, 2560, 1440, *60 .\assets\check1.png
@@ -379,9 +374,9 @@ breaktrees()
 			continue
 		return
 	}
-	sleep 200
+	sleep 500
 	click, 241, 482
-	sleep 200
+	sleep 500
 	loop
 	{
 		ImageSearch, x, y, 0, 0, 2560, 1440, *60 .\assets\check2.png
@@ -394,9 +389,9 @@ breaktrees()
 			continue
 		return
 	}
-	sleep 200
+	sleep 500
 	click, 243, 895
-	sleep 200
+	sleep 500
 	loop
 	{
 		ImageSearch, x, y, 0, 0, 2560, 1440, *60 .\assets\check3.png
@@ -409,9 +404,9 @@ breaktrees()
 			continue
 		return
 	}
-	sleep 200
+	sleep 500
 	click, 259, 1231
-	sleep 200
+	sleep 500
 	loop
 	{
 		ImageSearch, x, y, 0, 0, 2560, 1440, *60 .\assets\check4.png
@@ -424,7 +419,7 @@ breaktrees()
 			continue
 		return
 	}
-	sleep 200
+	sleep 500
 }
 openboxes()
 {
@@ -436,92 +431,92 @@ openboxes()
 		sleep 500
 		loop
 			{
-			sleep 200
+			sleep 500
 			ImageSearch, a, b, 0, 0, 2560, 1440, *90 .\assets\grayinsta.jpg
 			if (ErrorLevel = 0)
 				{
 				click, %a%, %b%
-				sleep 200
+				sleep 500
 				click, %a%, %b%
-				sleep 200
+				sleep 500
 				}
 			ImageSearch, a, b, 0, 0, 2560, 1440, *90 .\assets\grayinsta2.jpg
 			if (ErrorLevel = 0)
 				{
 				click, %a%, %b%
-				sleep 200
+				sleep 500
 				click, %a%, %b%
-				sleep 200
+				sleep 500
 				}
 			ImageSearch, a, b, 0, 0, 2560, 1440, *90 .\assets\uncommoninsta.png
 			if (ErrorLevel = 0)
 				{
 				click, %a%, %b%
-				sleep 200
+				sleep 500
 				click, %a%, %b%
-				sleep 200
+				sleep 500
 				}
 			ImageSearch, a, b, 0, 0, 2560, 1440, *90 .\assets\uncommoninsta2.png
 			if (ErrorLevel = 0)
 				{
 				click, %a%, %b%
-				sleep 200
+				sleep 500
 				click, %a%, %b%
-				sleep 200
+				sleep 500
 				}
 			ImageSearch, a, b, 0, 0, 2560, 1440, *90 .\assets\blueinsta.png
 			if (ErrorLevel = 0)
 				{
 				click, %a%, %b%
 				UpdateStatus("!addrare")
-				sleep 200
+				sleep 500
 				click, %a%, %b%
-				sleep 200
+				sleep 500
 				}
 			ImageSearch, a, b, 0, 0, 2560, 1440, *90 .\assets\blueinsta2.png
 			if (ErrorLevel = 0)
 				{
 				click, %a%, %b%
 				UpdateStatus("!addrare")
-				sleep 200
+				sleep 500
 				click, %a%, %b%
-				sleep 200
+				sleep 500
 				}
 			ImageSearch, c, d, 0, 0, 2560, 1440, *90 .\assets\purpleinsta.png
 			if (ErrorLevel = 0)
 				{
 				click, %c%, %d%
 				UpdateStatus("!addepic")
-				sleep 200
+				sleep 500
 				click, %c%, %d%
-				sleep 200
+				sleep 500
 				}
 			ImageSearch, c, d, 0, 0, 2560, 1440, *90 .\assets\purpleinsta2.png
 			if (ErrorLevel = 0)
 				{
 				click, %c%, %d%
 				UpdateStatus("!addepic")
-				sleep 200
+				sleep 500
 				click, %c%, %d%
-				sleep 200
+				sleep 500
 				}
 			ImageSearch, e, f, 0, 0, 2560, 1440, *90 .\assets\leginsta.png
 			if (ErrorLevel = 0)
 				{
 				click, %e%, %f%
 				UpdateStatus("!addleg")
-				sleep 200
+				sleep 500
 				click, %e%, %f%
-				sleep 200
+				sleep 500
 				}
 			ImageSearch, e, f, 0, 0, 2560, 1440, *90 .\assets\leginsta2.png
 			if (ErrorLevel = 0)
 				{
 				click, %e%, %f%
 				UpdateStatus("!addleg")
-				sleep 200
+				sleep 500
 				click, %e%, %f%
-				sleep 200
+				sleep 500
 				}
 			ImageSearch, g, h, 0, 0, 2560, 1440, *60 .\assets\back.png
 			if (ErrorLevel = 0)
